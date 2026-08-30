@@ -209,3 +209,4 @@ def handle_message(user_id: int, chat_id: int, user_text: str) -> str:
             )
 
     return "Kechirasiz, so'rovni bajarolmadim. Iltimos, boshqacha ifodalab ko'ring."
+    
