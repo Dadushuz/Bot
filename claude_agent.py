@@ -10,11 +10,18 @@ Groq bepul API key beradi: https://console.groq.com/keys
 import os
 import json
 from groq import Groq
+import httpx
 import dateparser  # tabiiy til orqali sana/vaqtni aniqlash uchun
 
 import database as db
 
-client = Groq(api_key=os.environ["GROQ_API_KEY"])
+# http_client'ni aniq belgilab beramiz — bu ba'zi serverlarda (Railway kabi)
+# avtomatik proxy sozlamalari tufayli yuzaga keladigan
+# "unexpected keyword argument 'proxies'" xatosining oldini oladi.
+client = Groq(
+    api_key=os.environ["GROQ_API_KEY"],
+    http_client=httpx.Client(),
+)
 MODEL = "llama-3.3-70b-versatile"  # Groq'dagi bepul, kuchli model
 
 SYSTEM_PROMPT = """Sen foydalanuvchining shaxsiy yordamchisisan (Telegram bot ichida ishlaysan).
