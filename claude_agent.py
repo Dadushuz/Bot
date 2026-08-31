@@ -22,7 +22,7 @@ client = Groq(
     api_key=os.environ["GROQ_API_KEY"],
     http_client=httpx.Client(),
 )
-MODEL = "llama-3.3-70b-versatile"  # Groq'dagi bepul, kuchli model
+MODEL = "openai/gpt-oss-120b"  # Groq'dagi bepul, kuchli model (Llama modellari bekor qilingan)
 
 SYSTEM_PROMPT = """Sen foydalanuvchining shaxsiy yordamchisisan (Telegram bot ichida ishlaysan).
 Vazifang: foydalanuvchiga vazifalarni (tasks) va eslatmalarni (reminders) boshqarishda yordam berish.
@@ -209,4 +209,3 @@ def handle_message(user_id: int, chat_id: int, user_text: str) -> str:
             )
 
     return "Kechirasiz, so'rovni bajarolmadim. Iltimos, boshqacha ifodalab ko'ring."
-    
